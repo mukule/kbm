@@ -529,3 +529,30 @@ html.kbm-admin { font-size: 15px; }
     #accordionSidebar .nav-item .collapse .collapse-inner { min-width: 0; margin-bottom: .5rem; box-shadow: none; }
     #accordionSidebar .nav-item .collapse .collapse-inner .collapse-item { margin: 0; padding: .5rem .25rem; white-space: normal; text-align: center; font-size: .75rem; }
 }
+
+
+/* Show/hide eye in password fields (password-eye.js) */
+.password-field {
+    position: relative;
+}
+
+.password-field .form-control {
+    padding-right: 2.75rem;
+    background-image: none;
+}
+
+.password-field input::-ms-reveal {
+    display: none;
+}
+
+.password-eye {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--kbm-text);
+}

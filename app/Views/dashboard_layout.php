@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="<?= asset('assets/vendor/datatables-2.2.1/dataTables.dataTables.css'); ?>">
     <!-- Brand colours: keep last so it wins -->
     <link rel="stylesheet" href="<?= asset('assets/css/brand.css'); ?>">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/bootstrap-icons-1.11.3/bootstrap-icons.min.css'); ?>">
 </head>
 
 <body id="page-top">
@@ -83,6 +84,7 @@
 
    
 
+<script src="<?= asset('assets/js/password-eye.js'); ?>"></script>
 </body>
 
 </html>

@@ -20,7 +20,6 @@ body {
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(var(--kbm-secondary-rgb), 0.12);
-    border-top: 4px solid var(--kbm-primary);
     width: 100%;
     max-width: 450px;
     margin: auto;

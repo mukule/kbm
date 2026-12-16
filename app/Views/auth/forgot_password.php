@@ -26,7 +26,7 @@
                 <input type="email" name="email" id="email" placeholder="Enter your email" class="form-control" required>
             </div>
             <button type="submit" class="btn btn-primary mt-3">Reset</button>
-            <a href="<?= site_url('/login') ?>" class="btn btn-link1">Back to Login</a>
+            <p class="text-center mt-3 mb-0">Remembered the password? <a href="<?= site_url('/login') ?>">Login</a></p>
         </form>
     </div>
 </body>

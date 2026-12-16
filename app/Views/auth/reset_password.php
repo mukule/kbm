@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= esc($title); ?> | <?= esc(company()->name); ?></title>
     <link rel="shortcut icon" href="<?= esc(company()->faviconUrl(), 'attr'); ?>" type="image/png">
+    <link rel="stylesheet" href="<?= asset('assets/vendor/bootstrap-icons-1.11.3/bootstrap-icons.min.css'); ?>">
     <link rel="stylesheet" href="<?= asset('assets/vendor/bootstrap-5.3.3/css/bootstrap.min.css'); ?>">
     <link rel="stylesheet" href="<?= asset('assets/css/auth.css'); ?>">
     <!-- Brand colours: keep last so it wins -->
@@ -34,9 +35,10 @@
                 <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm your new password" class="form-control" required>
             </div>
             <button type="submit" class="btn btn-primary mt-3">Reset Password</button>
-            <a href="<?= site_url('/login') ?>" class="btn btn-link1 mt-3">Back to Login</a>
+            <p class="text-center mt-3 mb-0">Remembered the password? <a href="<?= site_url('/login') ?>">Login</a></p>
         </form>
     </div>
+<script src="<?= asset('assets/js/password-eye.js'); ?>"></script>
 </body>
 </html>
 

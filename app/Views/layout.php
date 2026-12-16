@@ -281,5 +281,6 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
+<script src="<?= asset('assets/js/password-eye.js'); ?>"></script>
 </body>
 </html>

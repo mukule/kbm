@@ -38,13 +38,11 @@
                     <div class="mb-3">
                         <input type="text" name="company" id="company" value="<?= old('company') ?>" class="form-control" placeholder="Company Name" required>
                     </div>
-                    <div class="mb-3 position-relative">
+                    <div class="mb-3">
                         <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>
-                        <i class="bi bi-eye-slash toggle-password" data-target="#password" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;"></i>
                     </div>
-                    <div class="mb-3 position-relative">
+                    <div class="mb-3">
                         <input type="password" name="confirm_password" id="confirm_password" class="form-control" placeholder="Confirm Password" required>
-                        <i class="bi bi-eye-slash toggle-password" data-target="#confirm_password" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;"></i>
                         <small id="passwordHelp" class="form-text text-danger d-none">Passwords do not match.</small>
                     </div>
                     <button type="submit" id="registerBtn" class="btn btn-primary w-100">Register</button>
@@ -89,16 +87,9 @@
                 $('#registerBtn').prop('disabled', false);
             }
         });
-
-        // Toggle password visibility
-        $('.toggle-password').click(function () {
-            const input = $($(this).data('target'));
-            const type = input.attr('type') === 'password' ? 'text' : 'password';
-            input.attr('type', type);
-            $(this).toggleClass('bi-eye bi-eye-slash');
-        });
     });
 </script>
 
+<script src="<?= asset('assets/js/password-eye.js'); ?>"></script>
 </body>
 </html>

@@ -34,7 +34,6 @@
                         <label for="password" class="form-label">Password:</label>
                         <div class="position-relative">
                             <input type="password" name="password" id="password" placeholder="Enter Password" class="form-control" required>
-                            <i class="bi bi-eye-slash toggle-password" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;"></i>
                         </div>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Login</button>
@@ -66,17 +65,6 @@
 <script src="<?= asset('assets/vendor/jquery/jquery-3.6.0.min.js'); ?>"></script>
 <script src="<?= asset('assets/vendor/bootstrap-5.3.3/js/bootstrap.bundle.min.js'); ?>"></script>
 
-<script>
-    // Toggle password visibility
-    $(document).ready(function() {
-        $('.toggle-password').click(function() {
-            const input = $(this).siblings('input');
-            const type = input.attr('type') === 'password' ? 'text' : 'password';
-            input.attr('type', type);
-            $(this).toggleClass('bi-eye bi-eye-slash');
-        });
-    });
-</script>
-
+<script src="<?= asset('assets/js/password-eye.js'); ?>"></script>
 </body>
 </html>
