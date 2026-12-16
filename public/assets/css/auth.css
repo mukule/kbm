@@ -1,0 +1,155 @@
+:root {
+    /* Aliases onto the brand tokens in brand.css */
+    --primary-color: var(--kbm-primary);
+    --secondary-color: var(--kbm-secondary);
+    --body-bg-color: var(--kbm-surface);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: var(--body-bg-color);
+    color: var(--kbm-text);
+}
+
+.login-container {
+    background-color: var(--kbm-white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(var(--kbm-secondary-rgb), 0.12);
+    border-top: 4px solid var(--kbm-primary);
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+}
+
+.right-section {
+    background-color: var(--primary-color);
+    color: var(--kbm-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.header-section {
+    display: flex;
+    justify-content: center;
+    /* Center the logo horizontally */
+    align-items: center;
+    /* Center the logo vertically, if needed */
+    margin-bottom: 20px;
+    /* Optional: space below the logo */
+}
+
+.header-section img {
+    max-height: 100px;
+}
+
+
+.header-section h4 {
+    margin-bottom: 0;
+    color: var(--kbm-primary-text);
+}
+
+.header-section p {
+    margin: 0;
+    color: var(--kbm-text);
+    font-size: 14px;
+}
+
+.login-container h4 {
+    margin-bottom: 1rem;
+    text-align: center;
+    color: var(--kbm-primary-text);
+}
+
+
+.login-container h3 {
+    margin-bottom: 1rem;
+    text-align: center;
+    color: var(--secondary-color);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    margin-bottom: .5rem;
+    display: block;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-secondary {
+    width: 100%;
+    background-color: var(--kbm-white);
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--kbm-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+
+
+a.btn-link {
+    display: block;
+    text-align: center;
+    margin-top: 1rem;
+    color: var(--kbm-primary-text);
+}
+
+.icon-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.icon-container i {
+    font-size: 4rem;
+    color: var(--primary-color);
+    background-color: var(--kbm-primary-light);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    padding: 0.5rem;
+}
+
+
+.alert ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.alert li {
+    padding: 0;
+    margin: 0;
+}

@@ -1,0 +1,190 @@
+/*
+ * Page loader shown while a slow request runs (saving pieces, optimizing).
+ * Markup is built by assets/js/loader.js. Brand tokens come from brand.css.
+ */
+.kbm-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility 0s linear .2s;
+}
+.kbm-loader.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .2s ease;
+}
+body.kbm-loading { overflow: hidden; }
+
+.kbm-loader-card {
+    width: 80vw;            /* 80% of the screen width */
+    max-width: none;
+    max-height: 92vh;
+    overflow: hidden;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--kbm-border, #dee2e6);
+    border-radius: .75rem;
+    box-shadow: 0 .75rem 2rem rgba(var(--kbm-secondary-rgb, 51, 51, 51), .15);
+    transform: translateY(8px) scale(.98);
+    transition: transform .25s ease;
+}
+.kbm-loader.is-active .kbm-loader-card { transform: none; }
+
+/* ---------- the board drawing ---------- */
+.kbm-loader-board {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    max-height: 55vh;       /* keeps the text on screen on short/landscape screens */
+    margin: 0 auto clamp(1rem, 2.5vw, 2rem);
+    overflow: visible;
+}
+.kbm-loader-board .sheet {
+    fill: #fff;
+    stroke: var(--kbm-secondary, #333);
+    stroke-width: 1.5;
+}
+.kbm-loader-board .grain line {
+    stroke: var(--kbm-text, #646464);
+    stroke-opacity: .12;
+    stroke-width: 1;
+}
+/* Panels drop into place one after another, then the cycle restarts */
+.kbm-loader-board .panel {
+    fill: var(--kbm-primary-light, #E2F6FE);
+    stroke: var(--kbm-primary, #089DD5);
+    stroke-width: 1.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kbm-panel 4.8s ease-in-out infinite;
+}
+.kbm-loader-board .panel:nth-of-type(1) { animation-delay: 0s; }
+.kbm-loader-board .panel:nth-of-type(2) { animation-delay: .35s; }
+.kbm-loader-board .panel:nth-of-type(3) { animation-delay: .7s; }
+.kbm-loader-board .panel:nth-of-type(4) { animation-delay: 1.05s; }
+.kbm-loader-board .panel:nth-of-type(5) { animation-delay: 1.4s; }
+.kbm-loader-board .panel:nth-of-type(6) { animation-delay: 1.75s; }
+.kbm-loader-board .panel:nth-of-type(7) { animation-delay: 2.1s; }
+
+@keyframes kbm-panel {
+    0%   { opacity: 0; transform: scale(.6); }
+    8%   { opacity: 1; transform: scale(1.04); }
+    12%  { transform: scale(1); }
+    78%  { opacity: 1; transform: scale(1); fill: var(--kbm-primary-light, #E2F6FE); }
+    86%  { fill: var(--kbm-primary-subtle, #BAEAFC); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+/* The saw blade sweeps across the sheet */
+.kbm-loader-board .blade {
+    animation: kbm-blade 2.4s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+.kbm-loader-board .blade line {
+    stroke: var(--kbm-tertiary, #DF1C21);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+.kbm-loader-board .blade .glow {
+    stroke: var(--kbm-tertiary, #DF1C21);
+    stroke-opacity: .18;
+    stroke-width: 9;
+}
+.kbm-loader-board .blade circle {
+    fill: var(--kbm-tertiary, #DF1C21);
+}
+@keyframes kbm-blade {
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(240px); }
+    100% { transform: translateX(0); }
+}
+
+/* ---------- text ---------- */
+.kbm-loader-title {
+    margin: 0 0 .35rem;
+    font-size: clamp(1.05rem, 2.2vw, 1.75rem);
+    font-weight: 600;
+    color: var(--kbm-secondary, #333);
+}
+.kbm-loader-step {
+    min-height: 1.5em;
+    margin: 0;
+    font-size: clamp(.9rem, 1.6vw, 1.3rem);
+    color: var(--kbm-primary-text, #0677A2);
+    transition: opacity .25s ease;
+}
+.kbm-loader-step.is-changing { opacity: 0; }
+.kbm-loader-step::after {
+    content: '';
+    display: inline-block;
+    width: 1.2em;
+    text-align: left;
+    animation: kbm-dots 1.2s steps(4, end) infinite;
+}
+@keyframes kbm-dots {
+    0%   { content: ''; }
+    25%  { content: '.'; }
+    50%  { content: '..'; }
+    75%  { content: '...'; }
+}
+
+.kbm-loader-progress {
+    height: 6px;
+    max-width: 700px;
+    margin: clamp(.9rem, 2vw, 1.5rem) auto .75rem;
+    overflow: hidden;
+    background: var(--kbm-primary-light, #E2F6FE);
+    border-radius: 2px;
+}
+.kbm-loader-progress span {
+    display: block;
+    width: 35%;
+    height: 100%;
+    background: var(--kbm-primary, #089DD5);
+    border-radius: 2px;
+    animation: kbm-progress 1.4s ease-in-out infinite;
+}
+@keyframes kbm-progress {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(290%); }
+}
+
+.kbm-loader-note {
+    margin: 0;
+    font-size: clamp(.78rem, 1.2vw, 1rem);
+    color: var(--kbm-text, #646464);
+}
+.kbm-loader-time {
+    display: block;
+    margin-top: .2rem;
+    font-weight: 600;
+    color: var(--kbm-secondary, #333);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Less motion for people who ask for it: keep the panels, drop the movement */
+@media (prefers-reduced-motion: reduce) {
+    .kbm-loader-board .panel { animation: none; opacity: 1; }
+    .kbm-loader-board .blade { animation: none; opacity: 0; }
+    .kbm-loader-progress span { animation-duration: 3s; }
+    .kbm-loader-step::after { animation: none; content: '...'; }
+}
+
+/* Keep line widths crisp however big the drawing is (the card is 80% of the screen) */
+.kbm-loader-board .sheet,
+.kbm-loader-board .panel,
+.kbm-loader-board .grain line,
+.kbm-loader-board .blade line:not(.glow) { vector-effect: non-scaling-stroke; }
+.kbm-loader-board .sheet { stroke-width: 2px; }
+.kbm-loader-board .panel { stroke-width: 2px; }
+.kbm-loader-board .blade line:not(.glow) { stroke-width: 3px; }

@@ -1,0 +1,47 @@
+/* Shared styling for the error pages (app/Views/errors/html/error_404.php, production.php). */
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--kbm-surface, #F5F5F5);
+    color: var(--kbm-text, #646464);
+    padding: 1.5rem;
+}
+.nf-card {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border: 1px solid var(--kbm-border, #E0E0E0);
+    border-top: 4px solid var(--kbm-primary, #089DD5);
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1.5rem rgba(51, 51, 51, .08);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+}
+.nf-card.is-error { border-top-color: var(--kbm-tertiary, #DF1C21); }
+.nf-logo { max-width: 110px; }
+.nf-code {
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .05em;
+    color: var(--kbm-primary, #089DD5);
+    margin: 1.5rem 0 .25rem;
+}
+.nf-rule {
+    width: 48px;
+    height: 4px;
+    margin: .75rem auto 1.25rem;
+    border-radius: 2px;
+    background: var(--kbm-tertiary, #DF1C21);
+}
+.nf-title { color: var(--kbm-secondary, #333333); font-weight: 600; }
+.nf-detail {
+    font-size: .8rem;
+    word-break: break-all;
+    background: var(--kbm-surface, #F5F5F5);
+    border-radius: .25rem;
+    padding: .5rem .75rem;
+}
+.nf-footer { font-size: .8rem; }

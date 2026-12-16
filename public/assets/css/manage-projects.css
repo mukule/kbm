@@ -1,0 +1,156 @@
+/* Manage pieces page (app/Views/jobs/manage_projects.php). Brand tokens come from brand.css. */
+
+/* Preview panel */
+.mp-panel {
+    border: 1px solid var(--kbm-border);
+    border-radius: .5rem;
+    padding: .75rem 1rem;
+    background: #fff;
+}
+.mp-panel-title {
+    font-weight: 600;
+    color: var(--kbm-secondary);
+}
+/* The drawing itself: piece-preview.css (shared with the staff order page). */
+
+
+/* Pieces table: fits the page width on desktop (no sideways scrolling) */
+.mp-table-wrap {
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid var(--kbm-border);
+    border-radius: .25rem;
+}
+.project-table {
+    width: 100%;
+    table-layout: fixed; /* columns share the available width instead of forcing a scroll */
+    font-size: .8rem;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.project-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+.project-table th {
+    white-space: normal !important;
+    font-size: .75rem;
+    line-height: 1.2;
+}
+.project-table th,
+.project-table td {
+    padding: .3rem !important;
+    vertical-align: middle;
+}
+.project-table .form-control,
+.project-table .form-select {
+    font-size: .75rem;
+    min-width: 0;
+    width: 100%;
+}
+.project-table .form-control { padding: .25rem .4rem; }
+.project-table .form-select {
+    padding: .25rem 1.4rem .25rem .4rem;
+    background-position: right .35rem center;
+    background-size: 10px 8px;
+    text-overflow: ellipsis;
+}
+.project-table textarea.form-control { resize: vertical; min-height: calc(1.5em + .5rem + 2px); }
+
+/* Column widths (percentages add up to 100) */
+.project-table .row-index-col { width: 3.5%; text-align: center; }
+.project-table .col-type      { width: 10%; }
+.project-table .col-board     { width: 19%; }
+.project-table .col-num       { width: 7%; }
+.project-table .col-qty       { width: 5.5%; }
+.project-table .col-edge      { width: 8.5%; cursor: help; }
+.project-table .col-notes     { width: 10%; }
+.project-table .remove-col    { width: 4%; text-align: center; }
+.project-table .row-index { text-align: center; font-weight: 600; color: var(--kbm-secondary); }
+.project-row { cursor: pointer; }
+.project-row input, .project-row select, .project-row textarea { cursor: auto; }
+.preview-row-btn { display: inline-block; margin-left: .15rem; color: var(--kbm-text); font-size: .85rem; line-height: 1; cursor: pointer; }
+.preview-row-btn:hover, .preview-row-btn:focus-visible, .project-row.is-active .preview-row-btn { color: var(--kbm-primary); }
+.preview-row-btn:focus-visible { outline: 2px solid var(--kbm-primary); outline-offset: 2px; border-radius: 2px; }
+#preview-caption { font-weight: 600; color: var(--kbm-primary) !important; }
+
+/* Row currently shown in the preview */
+/* Bootstrap 5.3 paints cells with --bs-table-bg-state, so set that rather than background-color. */
+.project-row.is-active > td { --bs-table-bg-state: var(--kbm-primary-light); }
+
+/* Rows with errors (server or client) */
+.project-row.row-invalid > td { --bs-table-bg-state: var(--kbm-tertiary-light); }
+/* A clear marker on the left: blue = row in the preview, red = row with errors. */
+.project-row > td:first-child { border-left: 4px solid transparent; }
+.project-row.is-active > td:first-child { border-left-color: var(--kbm-primary); }
+.project-row.row-invalid > td:first-child { border-left-color: var(--kbm-tertiary); }
+.project-row .field-error {
+    color: var(--kbm-tertiary-text);
+    font-size: .75rem;
+    margin-top: .15rem;
+    line-height: 1.2;
+}
+.project-row .is-invalid { border-color: var(--kbm-tertiary); }
+
+.out-of-stock { color: var(--kbm-tertiary); }
+
+/* ---- Tablets and phones: each row becomes a card (no sideways scrolling) ---- */
+@media (max-width: 991.98px) {
+    .mp-table-wrap { max-height: none; overflow: visible; border: 0; }
+    .project-table,
+    .project-table tbody { display: block; width: 100%; }
+    .project-table thead { display: none; }
+
+    .project-table tr.project-row {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: .5rem .6rem;
+        position: relative;
+        margin-bottom: .75rem;
+        padding: .75rem;
+        border: 1px solid var(--kbm-border);
+        border-left: 4px solid var(--kbm-border);
+        border-radius: .5rem;
+        background: #fff;
+    }
+    .project-table tr.project-row.is-active  { border-left-color: var(--kbm-primary); background: var(--kbm-primary-light); }
+    .project-table tr.project-row.row-invalid { border-left-color: var(--kbm-tertiary); background: var(--kbm-tertiary-light); }
+
+    .project-table tr.project-row > td {
+        display: block;
+        width: auto;
+        padding: 0 !important;
+        border: 0 !important;
+        box-shadow: none;
+        background: transparent;
+        text-align: left;
+    }
+    .project-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: .15rem;
+        font-size: .72rem;
+        font-weight: 600;
+        color: var(--kbm-secondary);
+    }
+    .project-table .form-control,
+    .project-table .form-select { font-size: .85rem; padding-top: .35rem; padding-bottom: .35rem; }
+
+    /* Layout inside the card (12-column grid) */
+    .project-table td.row-index   { grid-column: 1 / -1; padding-right: 2.5rem !important; }
+    .project-table td.row-index::before { display: inline; content: "Row "; font-size: .85rem; }
+    .project-table td.row-index .row-number { font-size: .85rem; }
+    .project-table td.cell-type,
+    .project-table td.cell-board,
+    .project-table td.cell-notes  { grid-column: span 12; }
+    .project-table td.cell-num    { grid-column: span 4; }
+    .project-table td.cell-edge   { grid-column: span 6; }
+    .project-table td.remove-col  { position: absolute; top: .55rem; right: .6rem; }
+}
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .project-table td.cell-type  { grid-column: span 4; }
+    .project-table td.cell-board { grid-column: span 8; }
+    .project-table td.cell-edge  { grid-column: span 3; }
+}

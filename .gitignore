@@ -1,0 +1,27 @@
+# Secrets and personal data: never commit
+.env
+/app/Database/Seeds/data/staff.json
+/app/Database/Seeds/data/customers.json
+*.sql
+
+# Installed with: composer install --no-dev
+/vendor/
+
+# Made by the app while it runs
+/writable/*
+!/writable/.htaccess
+!/writable/index.html
+!/writable/*/
+/writable/*/*
+!/writable/*/.gitkeep
+!/writable/*/index.html
+/public/uploads/*/*
+!/public/uploads/*/.gitkeep
+/public/assets/optimizations/*
+!/public/assets/optimizations/.gitkeep
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

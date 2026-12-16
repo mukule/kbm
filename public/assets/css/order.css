@@ -1,0 +1,109 @@
+/* Order page (app/Views/project/cutting_list.php): cutting list laid out like MaxCut's. Brand tokens from brand.css. */
+
+.order-page { font-size: .85rem; }
+.order-page .order-title { font-size: 1.15rem; font-weight: 600; }
+
+/* Job box */
+.cl-box { background: #fff; border: 1px solid var(--kbm-secondary); }
+.cl-box-title {
+    padding: .45rem .75rem;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--kbm-secondary);
+    border-bottom: 1px solid var(--kbm-secondary);
+}
+.cl-dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .15rem .75rem;
+    margin: 0;
+    padding: .5rem .75rem;
+}
+.cl-dl dt { font-weight: 400; color: var(--kbm-text); }
+.cl-dl dt::after { content: ' :'; }
+.cl-dl dd { margin: 0; color: var(--kbm-secondary); overflow-wrap: anywhere; }
+
+/* Material sections */
+.cl-material { background: #fff; }
+.cl-material-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .5rem;
+    padding: .3rem 0;
+    border-bottom: 2px solid var(--kbm-secondary);
+}
+.cl-material-name { font-weight: 700; text-transform: uppercase; color: var(--kbm-secondary); }
+.cl-material-meta { font-size: .75rem; color: var(--kbm-text); }
+
+.cl-table { border: 1px solid var(--kbm-secondary); }
+.cl-table th, .cl-table td {
+    padding: .25rem .45rem;
+    font-size: .78rem;
+    border-bottom: 1px solid var(--kbm-border);
+    vertical-align: top;
+}
+.cl-table thead th {
+    font-weight: 600;
+    color: var(--kbm-secondary);
+    border-bottom: 1px solid var(--kbm-secondary);
+    white-space: nowrap;
+    background: #fff;
+}
+.cl-table .cl-group th { border-bottom: 0; padding-bottom: 0; }
+.cl-table .cl-edging { min-width: 12rem; font-size: .72rem; }
+
+.cl-material-cost {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    padding: .4rem .5rem;
+    font-size: .78rem;
+    background: var(--kbm-surface);
+    border: 1px solid var(--kbm-secondary);
+    border-top: 0;
+}
+
+/* Totals */
+.cl-totals { background: #fff; border: 1px solid var(--kbm-secondary); }
+.cl-totals td { padding: .3rem .6rem; font-size: .85rem; }
+.cl-totals .cl-grand td { font-weight: 700; font-size: 1rem; border-top: 2px solid var(--kbm-secondary); color: var(--kbm-secondary); }
+
+@media (max-width: 575.98px) {
+    .order-page { font-size: .8rem; }
+    .order-page .order-title { order: 3; width: 100%; font-size: 1rem; }
+    .cl-material-cost { flex-direction: column; }
+}
+
+/* Invoice status (invoice page title) */
+
+/* Order page: checkout state (awaiting payment / paid) */
+.checkout-state { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding: .9rem 1rem; border: 1px solid var(--kbm-border); border-radius: .375rem; background: var(--kbm-white); }
+.checkout-state-title { font-weight: 600; font-size: 1rem; }
+.checkout-due .checkout-state-title { color: var(--kbm-tertiary); }
+.checkout-paid .checkout-state-title { color: var(--kbm-primary); }
+.inv-status-text { font-weight: 400; color: var(--kbm-text); font-size: .8em; }
+
+/* My Orders (jobs/job_tracker.php) */
+.order-card { background: #fff; border: 1px solid var(--kbm-border); border-radius: .5rem; padding: 1rem 1.1rem; }
+.order-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+.order-card .min-w-0 { min-width: 0; }
+.order-card-name { font-size: 1.05rem; font-weight: 600; color: var(--kbm-secondary); text-decoration: none; overflow-wrap: anywhere; }
+.order-card-name:hover { color: var(--kbm-primary); }
+.order-card-meta { font-size: .78rem; color: var(--kbm-text); margin-top: .1rem; }
+.order-card-stage { font-weight: 600; color: var(--kbm-secondary); white-space: nowrap; }
+.order-card-stage.is-complete { color: var(--kbm-primary); }
+.order-card-money { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .9rem 0; padding: .6rem 0; border-top: 1px solid var(--kbm-border); border-bottom: 1px solid var(--kbm-border); }
+.order-card-money dt { font-weight: 400; font-size: .75rem; color: var(--kbm-text); }
+.order-card-money dd { margin: 0; font-weight: 600; color: var(--kbm-secondary); }
+.order-card-money dd.is-owing { color: var(--kbm-tertiary); }
+.order-card-progress .progress { background: var(--kbm-surface, #f4f4f4); }
+.order-card-progress .progress-bar { background: var(--kbm-primary); }
+.order-card-steps { font-size: .75rem; color: var(--kbm-text); margin-top: .3rem; }
+.order-card-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+@media (max-width: 575.98px) {
+    .order-card-head { flex-direction: column; gap: .25rem; }
+    .order-card-actions .btn { flex: 1 1 auto; }
+}
+.orders-heading { font-size: 1.15rem; font-weight: 600; }

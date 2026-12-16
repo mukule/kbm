@@ -1,0 +1,88 @@
+/* Optimization result page (app/Views/project/optimizations.php). Brand tokens come from brand.css. */
+
+/* ---------- smaller, denser type ---------- */
+.opt-page { font-size: .875rem; }
+.opt-page .opt-title { font-size: 1.15rem; font-weight: 600; }
+.opt-page h3 { font-size: 1.05rem; font-weight: 600; }
+.opt-page h4 { font-size: 1rem; font-weight: 600; margin-bottom: .25rem; }
+.opt-page h5 { font-size: .9rem; font-weight: 600; }
+.opt-page .list-group-item { padding: .4rem .65rem; font-size: .8rem; }
+.opt-page .badge { font-size: .7rem; }
+.opt-page .accordion-button { padding: .55rem .75rem; font-size: .8rem; }
+.opt-page .accordion-button .text-muted { font-size: .75rem; }
+.opt-page .table th, .opt-page .table td { font-size: .78rem; }
+
+/* Summary figures: label left, value right */
+.opt-stats { margin: 0; }
+.opt-stats > div { display: flex; justify-content: space-between; padding: .2rem 0; }
+.opt-stats dt { font-weight: 600; color: var(--kbm-secondary); }
+.opt-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* ---------- layout search ---------- */
+.layout-results {
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid var(--kbm-border);
+    border-radius: .375rem;
+}
+.layout-results .list-group-item {
+    border-width: 0 0 1px;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+}
+.layout-results .list-group-item:last-child { border-bottom: 0; }
+.layout-results .list-group-item.active {
+    background: var(--kbm-primary-light);
+    color: var(--kbm-secondary);
+    border-color: var(--kbm-border);
+}
+.layout-results .lr-num {
+    flex: 0 0 auto;
+    min-width: 2.6rem;
+    font-weight: 700;
+    color: var(--kbm-primary-text);
+}
+.layout-results .lr-main { flex: 1 1 auto; min-width: 0; }
+.layout-results .lr-sheet { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layout-results .lr-meta { display: block; font-size: .72rem; color: var(--kbm-text); }
+.layout-results .lr-hit { color: var(--kbm-tertiary-text); font-weight: 600; }
+
+/* Brief highlight when a layout is opened from the search */
+.carousel-item.just-found .layout-drawing { animation: opt-found 1.2s ease-out; }
+@keyframes opt-found {
+    0%   { box-shadow: 0 0 0 3px var(--kbm-primary); }
+    100% { box-shadow: 0 0 0 3px rgba(var(--kbm-primary-rgb), 0); }
+}
+
+/* ---------- drawing and parts ---------- */
+.layout-drawing {
+    border: 1px solid var(--kbm-border);
+    border-radius: 5px;
+    background: var(--kbm-surface);
+    padding: 6px;
+    text-align: center;
+}
+.layout-drawing svg {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+}
+.layout-parts th, .layout-parts td {
+    font-size: .75rem;
+    padding: .2rem .35rem;
+    white-space: nowrap;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 575.98px) {
+    .opt-page { font-size: .82rem; }
+    .opt-page .opt-title { order: 3; width: 100%; font-size: 1rem; }
+    .layout-drawing svg { max-height: 60vh; }
+    .layout-results { max-height: 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-item.just-found .layout-drawing { animation: none; }
+}

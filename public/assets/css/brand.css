@@ -1,0 +1,531 @@
+/*
+ * KBM brand colours: the single source of colour for the whole app.
+ * Loaded LAST by every layout (admin, customer, auth) so its overrides win.
+ * Other stylesheets refer to the --kbm-* tokens instead of hard-coding colours.
+ * The Bootstrap 5 variable overrides apply to the customer and auth pages
+ * (Bootstrap 5.3 from CDN); the admin theme (dashboard.css) is Bootstrap 4 and
+ * has been recoloured to this palette directly.
+ *
+ * Palette (from the KBM logo). Use ONLY these, or the tints/shades below:
+ *   Primary   #089DD5  blue   main actions, links, highlights, sidebar
+ *   Secondary #333333  dark   headings, dark surfaces, secondary actions
+ *   Tertiary  #DF1C21  red    errors, destructive actions, alerts
+ *   Text      #646464  grey   body text
+ *   White     #FFFFFF
+ *
+ * Bootstrap semantic mapping:
+ *   primary/info/success -> primary blue   warning/secondary/dark -> secondary
+ *   danger -> tertiary red                 light -> grey tint
+ *
+ * Accessibility: #089DD5 on white is only 3.1:1, so blue TEXT on white uses
+ * --kbm-primary-text (#0677A2, 5.0:1). Filled blue surfaces use --kbm-primary.
+ */
+
+:root {
+    /* Primary (blue) */
+    --kbm-primary: #089DD5;
+    --kbm-primary-rgb: 8, 157, 213;
+    --kbm-primary-hover: #0782B1;
+    --kbm-primary-active: #06739D;
+    --kbm-primary-text: #0677A2;
+    --kbm-primary-subtle: #BAEAFC;
+    --kbm-primary-light: #E2F6FE;
+
+    /* Secondary (dark) */
+    --kbm-secondary: #333333;
+    --kbm-secondary-rgb: 51, 51, 51;
+    --kbm-secondary-hover: #1F1F1F;
+
+    /* Tertiary (red) */
+    --kbm-tertiary: #DF1C21;
+    --kbm-tertiary-rgb: 223, 28, 33;
+    --kbm-tertiary-hover: #BA181C;
+    --kbm-tertiary-text: #B5171B;
+    --kbm-tertiary-subtle: #F8C4C5;
+    --kbm-tertiary-light: #FCE8E9;
+
+    /* Neutrals */
+    --kbm-text: #646464;
+    --kbm-text-rgb: 100, 100, 100;
+    --kbm-white: #FFFFFF;
+    --kbm-border: #E0E0E0;
+    --kbm-surface: #F5F5F5;   /* page background / table header tint */
+
+    /* ---- Bootstrap 5.3 (customer + auth pages) ---- */
+    --bs-primary: var(--kbm-primary);
+    --bs-primary-rgb: var(--kbm-primary-rgb);
+    --bs-secondary: var(--kbm-secondary);
+    --bs-secondary-rgb: var(--kbm-secondary-rgb);
+    --bs-success: var(--kbm-primary);
+    --bs-success-rgb: var(--kbm-primary-rgb);
+    --bs-info: var(--kbm-primary);
+    --bs-info-rgb: var(--kbm-primary-rgb);
+    --bs-warning: var(--kbm-secondary);
+    --bs-warning-rgb: var(--kbm-secondary-rgb);
+    --bs-danger: var(--kbm-tertiary);
+    --bs-danger-rgb: var(--kbm-tertiary-rgb);
+    --bs-light: var(--kbm-surface);
+    --bs-light-rgb: 245, 245, 245;
+    --bs-dark: var(--kbm-secondary);
+    --bs-dark-rgb: var(--kbm-secondary-rgb);
+
+    --bs-primary-text-emphasis: var(--kbm-primary-active);
+    --bs-success-text-emphasis: var(--kbm-primary-active);
+    --bs-info-text-emphasis: var(--kbm-primary-active);
+    --bs-secondary-text-emphasis: var(--kbm-secondary);
+    --bs-warning-text-emphasis: var(--kbm-secondary);
+    --bs-danger-text-emphasis: var(--kbm-tertiary-text);
+    --bs-light-text-emphasis: var(--kbm-secondary);
+    --bs-dark-text-emphasis: var(--kbm-secondary);
+
+    --bs-primary-bg-subtle: var(--kbm-primary-light);
+    --bs-success-bg-subtle: var(--kbm-primary-light);
+    --bs-info-bg-subtle: var(--kbm-primary-light);
+    --bs-secondary-bg-subtle: var(--kbm-surface);
+    --bs-warning-bg-subtle: var(--kbm-surface);
+    --bs-danger-bg-subtle: var(--kbm-tertiary-light);
+    --bs-light-bg-subtle: var(--kbm-surface);
+    --bs-dark-bg-subtle: var(--kbm-border);
+
+    --bs-primary-border-subtle: var(--kbm-primary-subtle);
+    --bs-success-border-subtle: var(--kbm-primary-subtle);
+    --bs-info-border-subtle: var(--kbm-primary-subtle);
+    --bs-secondary-border-subtle: var(--kbm-border);
+    --bs-warning-border-subtle: var(--kbm-border);
+    --bs-danger-border-subtle: var(--kbm-tertiary-subtle);
+    --bs-light-border-subtle: var(--kbm-border);
+    --bs-dark-border-subtle: #ADADAD;
+
+    --bs-body-color: var(--kbm-text);
+    --bs-body-color-rgb: var(--kbm-text-rgb);
+    --bs-heading-color: var(--kbm-secondary);
+    --bs-emphasis-color: var(--kbm-secondary);
+    --bs-secondary-color: rgba(var(--kbm-text-rgb), 0.75);
+    --bs-tertiary-color: rgba(var(--kbm-text-rgb), 0.5);
+    --bs-border-color: var(--kbm-border);
+    --bs-link-color: var(--kbm-primary-text);
+    --bs-link-color-rgb: 6, 119, 162;
+    --bs-link-hover-color: var(--kbm-primary-active);
+    --bs-link-hover-color-rgb: 6, 115, 157;
+    --bs-focus-ring-color: rgba(var(--kbm-primary-rgb), 0.25);
+    --bs-form-valid-color: var(--kbm-primary-text);
+    --bs-form-valid-border-color: var(--kbm-primary);
+    --bs-form-invalid-color: var(--kbm-tertiary);
+    --bs-form-invalid-border-color: var(--kbm-tertiary);
+}
+
+/* Headings are dark by default, but on coloured panels they follow the panel's text colour. */
+.right-section :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+.bg-primary :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+.bg-secondary :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+.bg-dark :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+.bg-danger :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+.text-white :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+[class*="text-bg-"] :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+.sidebar :is(h1, h2, h3, h4, h5, h6),
+footer :is(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+}
+
+/* Inline code (e.g. role/permission keys): dark, not alarm-red. */
+code {
+    color: var(--kbm-secondary);
+}
+
+::selection {
+    background: var(--kbm-primary-subtle);
+    color: var(--kbm-secondary);
+}
+
+/* ---------- Text colour utilities (blue text uses the readable shade) ---------- */
+.text-primary,
+.text-info,
+.text-success {
+    color: var(--kbm-primary-text) !important;
+}
+
+.text-secondary,
+.text-warning,
+.text-dark {
+    color: var(--kbm-secondary) !important;
+}
+
+.text-danger {
+    color: var(--kbm-tertiary) !important;
+}
+
+.text-muted {
+    color: rgba(var(--kbm-text-rgb), 0.85) !important;
+}
+
+/* ---------- Buttons (Bootstrap 5 uses per-class variables) ---------- */
+.btn-primary,
+.btn-info,
+.btn-success {
+    --bs-btn-color: var(--kbm-white);
+    --bs-btn-bg: var(--kbm-primary);
+    --bs-btn-border-color: var(--kbm-primary);
+    --bs-btn-hover-color: var(--kbm-white);
+    --bs-btn-hover-bg: var(--kbm-secondary);           /* KBM convention: blue -> dark on hover */
+    --bs-btn-hover-border-color: var(--kbm-secondary);
+    --bs-btn-active-color: var(--kbm-white);
+    --bs-btn-active-bg: var(--kbm-secondary-hover);
+    --bs-btn-active-border-color: var(--kbm-secondary-hover);
+    --bs-btn-disabled-color: var(--kbm-white);
+    --bs-btn-disabled-bg: var(--kbm-primary);
+    --bs-btn-disabled-border-color: var(--kbm-primary);
+    --bs-btn-focus-shadow-rgb: var(--kbm-primary-rgb);
+}
+
+.btn-secondary,
+.btn-dark,
+.btn-warning {
+    --bs-btn-color: var(--kbm-white);
+    --bs-btn-bg: var(--kbm-secondary);
+    --bs-btn-border-color: var(--kbm-secondary);
+    --bs-btn-hover-color: var(--kbm-white);
+    --bs-btn-hover-bg: var(--kbm-secondary-hover);
+    --bs-btn-hover-border-color: var(--kbm-secondary-hover);
+    --bs-btn-active-color: var(--kbm-white);
+    --bs-btn-active-bg: var(--kbm-secondary-hover);
+    --bs-btn-active-border-color: var(--kbm-secondary-hover);
+    --bs-btn-disabled-color: var(--kbm-white);
+    --bs-btn-disabled-bg: var(--kbm-secondary);
+    --bs-btn-disabled-border-color: var(--kbm-secondary);
+    --bs-btn-focus-shadow-rgb: var(--kbm-secondary-rgb);
+}
+
+.btn-danger {
+    --bs-btn-color: var(--kbm-white);
+    --bs-btn-bg: var(--kbm-tertiary);
+    --bs-btn-border-color: var(--kbm-tertiary);
+    --bs-btn-hover-color: var(--kbm-white);
+    --bs-btn-hover-bg: var(--kbm-tertiary-hover);
+    --bs-btn-hover-border-color: var(--kbm-tertiary-hover);
+    --bs-btn-active-color: var(--kbm-white);
+    --bs-btn-active-bg: var(--kbm-tertiary-hover);
+    --bs-btn-active-border-color: var(--kbm-tertiary-hover);
+    --bs-btn-disabled-color: var(--kbm-white);
+    --bs-btn-disabled-bg: var(--kbm-tertiary);
+    --bs-btn-disabled-border-color: var(--kbm-tertiary);
+    --bs-btn-focus-shadow-rgb: var(--kbm-tertiary-rgb);
+}
+
+.btn-light {
+    --bs-btn-color: var(--kbm-secondary);
+    --bs-btn-bg: var(--kbm-surface);
+    --bs-btn-border-color: var(--kbm-border);
+    --bs-btn-hover-color: var(--kbm-secondary);
+    --bs-btn-hover-bg: var(--kbm-border);
+    --bs-btn-hover-border-color: var(--kbm-border);
+    --bs-btn-active-color: var(--kbm-secondary);
+    --bs-btn-active-bg: var(--kbm-border);
+    --bs-btn-active-border-color: var(--kbm-border);
+}
+
+.btn-outline-primary,
+.btn-outline-info,
+.btn-outline-success {
+    --bs-btn-color: var(--kbm-primary-text);
+    --bs-btn-border-color: var(--kbm-primary);
+    --bs-btn-hover-color: var(--kbm-white);
+    --bs-btn-hover-bg: var(--kbm-primary);
+    --bs-btn-hover-border-color: var(--kbm-primary);
+    --bs-btn-active-color: var(--kbm-white);
+    --bs-btn-active-bg: var(--kbm-primary-active);
+    --bs-btn-active-border-color: var(--kbm-primary-active);
+    --bs-btn-disabled-color: var(--kbm-primary-text);
+    --bs-btn-disabled-border-color: var(--kbm-primary);
+    --bs-btn-focus-shadow-rgb: var(--kbm-primary-rgb);
+}
+
+.btn-outline-secondary,
+.btn-outline-dark,
+.btn-outline-warning {
+    --bs-btn-color: var(--kbm-secondary);
+    --bs-btn-border-color: var(--kbm-secondary);
+    --bs-btn-hover-color: var(--kbm-white);
+    --bs-btn-hover-bg: var(--kbm-secondary);
+    --bs-btn-hover-border-color: var(--kbm-secondary);
+    --bs-btn-active-color: var(--kbm-white);
+    --bs-btn-active-bg: var(--kbm-secondary-hover);
+    --bs-btn-active-border-color: var(--kbm-secondary-hover);
+    --bs-btn-disabled-color: var(--kbm-secondary);
+    --bs-btn-disabled-border-color: var(--kbm-secondary);
+    --bs-btn-focus-shadow-rgb: var(--kbm-secondary-rgb);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--kbm-tertiary);
+    --bs-btn-border-color: var(--kbm-tertiary);
+    --bs-btn-hover-color: var(--kbm-white);
+    --bs-btn-hover-bg: var(--kbm-tertiary);
+    --bs-btn-hover-border-color: var(--kbm-tertiary);
+    --bs-btn-active-color: var(--kbm-white);
+    --bs-btn-active-bg: var(--kbm-tertiary-hover);
+    --bs-btn-active-border-color: var(--kbm-tertiary-hover);
+    --bs-btn-disabled-color: var(--kbm-tertiary);
+    --bs-btn-disabled-border-color: var(--kbm-tertiary);
+    --bs-btn-focus-shadow-rgb: var(--kbm-tertiary-rgb);
+}
+
+.btn-link {
+    --bs-btn-color: var(--kbm-primary-text);
+    --bs-btn-hover-color: var(--kbm-primary-active);
+    --bs-btn-active-color: var(--kbm-primary-active);
+}
+
+/* Same hover convention for the Bootstrap 4 admin theme (dashboard.css). */
+.btn-primary:not(:disabled):not(.disabled):hover,
+.btn-info:not(:disabled):not(.disabled):hover,
+.btn-success:not(:disabled):not(.disabled):hover {
+    color: var(--kbm-white);
+    background-color: var(--kbm-secondary);
+    border-color: var(--kbm-secondary);
+}
+
+.btn-secondary:not(:disabled):not(.disabled):hover,
+.btn-dark:not(:disabled):not(.disabled):hover,
+.btn-warning:not(:disabled):not(.disabled):hover {
+    color: var(--kbm-white);
+    background-color: var(--kbm-primary);
+    border-color: var(--kbm-primary);
+}
+
+/* ---------- Tables ---------- */
+.table-primary,
+.table-info,
+.table-success {
+    --bs-table-color: var(--kbm-secondary);
+    --bs-table-bg: var(--kbm-primary-light);
+    --bs-table-border-color: var(--kbm-primary-subtle);
+    --bs-table-striped-bg: #D6EFF9;
+    --bs-table-hover-bg: #CDEBF7;
+}
+
+.table-secondary,
+.table-warning,
+.table-light {
+    --bs-table-color: var(--kbm-secondary);
+    --bs-table-bg: var(--kbm-surface);
+    --bs-table-border-color: var(--kbm-border);
+    --bs-table-striped-bg: #EDEDED;
+    --bs-table-hover-bg: #E8E8E8;
+}
+
+.table-danger {
+    --bs-table-color: var(--kbm-tertiary-text);
+    --bs-table-bg: var(--kbm-tertiary-light);
+    --bs-table-border-color: var(--kbm-tertiary-subtle);
+}
+
+.table-dark {
+    --bs-table-color: var(--kbm-white);
+    --bs-table-bg: var(--kbm-secondary);
+    --bs-table-border-color: #474747;
+}
+
+/* ---------- Forms ---------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--kbm-primary);
+    box-shadow: 0 0 0 0.25rem rgba(var(--kbm-primary-rgb), 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--kbm-primary);
+    border-color: var(--kbm-primary);
+}
+
+.form-check-input:focus {
+    border-color: var(--kbm-primary);
+    box-shadow: 0 0 0 0.25rem rgba(var(--kbm-primary-rgb), 0.25);
+}
+
+.form-range::-webkit-slider-thumb { background-color: var(--kbm-primary); }
+.form-range::-moz-range-thumb { background-color: var(--kbm-primary); }
+
+/* ---------- Navigation / misc components ---------- */
+.pagination {
+    --bs-pagination-color: var(--kbm-primary-text);
+    --bs-pagination-hover-color: var(--kbm-primary-active);
+    --bs-pagination-focus-color: var(--kbm-primary-active);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(var(--kbm-primary-rgb), 0.25);
+    --bs-pagination-active-bg: var(--kbm-primary);
+    --bs-pagination-active-border-color: var(--kbm-primary);
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--kbm-primary);
+}
+
+.nav {
+    --bs-nav-link-color: var(--kbm-primary-text);
+    --bs-nav-link-hover-color: var(--kbm-primary-active);
+}
+
+.dropdown-menu {
+    --bs-dropdown-link-active-bg: var(--kbm-primary);
+    --bs-dropdown-link-active-color: var(--kbm-white);
+}
+
+.list-group {
+    --bs-list-group-active-bg: var(--kbm-primary);
+    --bs-list-group-active-border-color: var(--kbm-primary);
+}
+
+.progress,
+.progress-stacked {
+    --bs-progress-bar-bg: var(--kbm-primary);
+}
+
+.spinner-border.text-primary,
+.spinner-grow.text-primary {
+    color: var(--kbm-primary) !important;
+}
+
+/* ---------- DataTables (1.x on customer pages, 2.x on admin pages) ---------- */
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover,
+div.dt-container .dt-paging .dt-paging-button.current,
+div.dt-container .dt-paging .dt-paging-button.current:hover {
+    background: var(--kbm-primary) !important;
+    border-color: var(--kbm-primary) !important;
+    color: var(--kbm-white) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover,
+div.dt-container .dt-paging .dt-paging-button:hover {
+    background: var(--kbm-secondary) !important;
+    border-color: var(--kbm-secondary) !important;
+    color: var(--kbm-white) !important;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus,
+div.dt-container .dt-input:focus {
+    border-color: var(--kbm-primary);
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(var(--kbm-primary-rgb), 0.25);
+}
+
+table.dataTable tbody tr.selected > *,
+table.dataTable > tbody > tr.selected > * {
+    box-shadow: inset 0 0 0 9999px rgba(var(--kbm-primary-rgb), 0.9) !important;
+    color: var(--kbm-white) !important;
+}
+
+/* ---------- Spacing: room below every card and form in page content ---------- */
+/* #content = admin pages, #main-content = customer pages. */
+#content .card,
+#main-content .card,
+#content form:not(.d-inline):not(.d-inline-block):not(.form-inline),
+#main-content form:not(.d-inline):not(.d-inline-block):not(.form-inline) {
+    margin-bottom: 1.5rem;
+}
+
+/* Small forms inside tables, modals and menus (e.g. delete buttons) stay tight. */
+#content td form, #main-content td form,
+#content .modal form, #main-content .modal form,
+#content .dropdown-menu form, #main-content .dropdown-menu form,
+#content .card form:last-child, #main-content .card form:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Admin: white logo block + fixed top bar ---------- */
+/* The logo block lines up with the top bar: same height, white, original logo. */
+.sidebar .sidebar-brand {
+    background: var(--kbm-white);
+    height: 4.375rem;
+    padding: .5rem .75rem;
+    border-right: 1px solid var(--kbm-border);
+    box-shadow: 0 .15rem 1.75rem 0 rgba(58, 59, 69, .15);
+}
+.sidebar .sidebar-brand .sidebar-brand-logo { display: flex; align-items: center; justify-content: center; height: 100%; }
+.sidebar .sidebar-brand img { max-height: 3.25rem; max-width: 100%; width: auto; height: auto; }
+.sidebar .sidebar-brand + hr.sidebar-divider { display: none; }
+.sidebar .sidebar-brand + hr.sidebar-divider + .nav-item { margin-top: .5rem; }
+
+/* Top bar stays at the top while the page scrolls.
+   (overflow-x: clip instead of hidden, so sticky positioning still works.) */
+#wrapper #content-wrapper { overflow-x: clip; }
+#adminTopbar { position: sticky; top: 0; z-index: 1030; }
+
+/* The sidebar (and its logo block) stays put too. */
+#accordionSidebar { position: sticky; top: 0; align-self: flex-start; flex-shrink: 0; }
+#accordionSidebar:not(.toggled) { height: 100vh; overflow-y: auto; scrollbar-width: thin; }
+
+/* ---------- Admin footer: slim, grey ---------- */
+footer.sticky-footer.admin-footer {
+    padding: .75rem 0;
+    background: #ECECEC;
+    border-top: 1px solid var(--kbm-border);
+    color: var(--kbm-text);
+}
+
+/* ---------- Admin (Bootstrap 4): style the Bootstrap 5 alert close button as an × ---------- */
+#content .alert-dismissible .btn-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: .75rem 1.25rem;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    opacity: .5;
+    cursor: pointer;
+}
+#content .alert-dismissible .btn-close::before { content: "\00d7"; }
+#content .alert-dismissible .btn-close:hover,
+#content .alert-dismissible .btn-close:focus { opacity: .85; outline: none; }
+
+/* Admin pages use white rounded boxes as cards: give them the same room below
+   (boxes with their own mb-* utility keep it), and no double gap for a form inside. */
+#content .bg-white.rounded.shadow-sm { margin-bottom: 1.5rem; }
+#content .bg-white.rounded.shadow-sm > form:last-child { margin-bottom: 0; }
+
+/* ---------- Admin: slightly smaller text ---------- */
+/* Admin pages only (class on <html> in dashboard_layout). Everything is sized in rem,
+   so headings, tables, forms, sidebar and top bar all scale down together. */
+html.kbm-admin { font-size: 15px; }
+
+/* ---------- Admin sidebar: signed-in role, pinned to the bottom ---------- */
+#accordionSidebar .sidebar-role {
+    margin-top: auto;                 /* pushes it to the bottom of the full-height sidebar */
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .85rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, .25);
+    color: var(--kbm-white);
+    list-style: none;
+}
+#accordionSidebar .sidebar-role-icon { font-size: 1.1rem; opacity: .85; flex-shrink: 0; }
+#accordionSidebar .sidebar-role-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+#accordionSidebar .sidebar-role-name { font-weight: 700; font-size: .9rem; }
+#accordionSidebar .sidebar-role-name,
+#accordionSidebar .sidebar-role-user { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#accordionSidebar .sidebar-role-user { font-size: .75rem; opacity: .85; }
+/* Narrow sidebar (phones): role only, centred. */
+@media (max-width: 767.98px) {
+    #accordionSidebar .sidebar-role { flex-direction: column; text-align: center; gap: .25rem; padding: .75rem .4rem; }
+    #accordionSidebar .sidebar-role-user { display: none; }
+    #accordionSidebar .sidebar-role-name { font-size: .7rem; white-space: normal; }
+}
+
+/* ---------- Admin sidebar: tighter menu ---------- */
+/* Template default: 1rem padding per link plus a 1rem gap under each divider. */
+#accordionSidebar .nav-item .nav-link { padding-top: .6rem; padding-bottom: .6rem; }
+#accordionSidebar hr.sidebar-divider { margin: .15rem 1rem; }
+#accordionSidebar .sidebar-brand + hr.sidebar-divider + .nav-item { margin-top: .35rem; }
+#accordionSidebar #sidebarToggle { margin-top: .5rem; }
+
+/* ---------- Admin sidebar on phones: submenu inside the narrow column ---------- */
+/* The template opens it beside the menu, where the scrolling sidebar cuts it off. */
+@media (max-width: 767.98px) {
+    #accordionSidebar .nav-item .collapse { position: static; margin: 0 .25rem; animation: none; }
+    #accordionSidebar .nav-item .collapse .collapse-inner { min-width: 0; margin-bottom: .5rem; box-shadow: none; }
+    #accordionSidebar .nav-item .collapse .collapse-inner .collapse-item { margin: 0; padding: .5rem .25rem; white-space: normal; text-align: center; font-size: .75rem; }
+}
