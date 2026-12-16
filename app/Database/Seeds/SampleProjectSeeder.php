@@ -24,7 +24,8 @@ use RuntimeException;
  * and sheets: [board code, sheet number, waste %, pieces on it].
  *
  * Safe to re-run: a job that exists is left alone, and a board or edging already in the
- * system is used as it is. Each job is added completely or not at all.
+ * system is used as it is (one of the same name in another size is left alone, and the
+ * sample's board is added with its size in the name). Each job is added completely or not at all.
  */
 class SampleProjectSeeder extends Seeder
 {
@@ -118,10 +119,15 @@ class SampleProjectSeeder extends Seeder
         $found  = [];
 
         foreach ($boards as $code => $b) {
-            $row = $sheets->where('name', $b['name'])->first();
+            $same = static fn (?array $r): bool => $r && (float) $r['length'] === (float) $b['length'] && (float) $r['width'] === (float) $b['width'];
+            $row  = $sheets->where('name', $b['name'])->first();
+            if ($row && ! $same($row)) {
+                // The cutting plan needs this exact size: leave the other board alone and use one of its own.
+                $b['name'] .= " {$b['length']} x {$b['width']}";
+                $row = $sheets->where('name', $b['name'])->first();
+            }
             if ($row) {
-                $same = (float) $row['length'] === (float) $b['length'] && (float) $row['width'] === (float) $b['width'];
-                if (! $same) {
+                if (! $same($row)) {
                     throw new RuntimeException("Board {$b['name']} already exists in another size, so the sample's cutting plan does not fit it. Nothing was added.");
                 }
                 $id = (int) $row['id'];
